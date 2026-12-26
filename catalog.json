@@ -142,6 +142,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#0f0b16",
+          "#181223",
+          "#221a32",
+          "#c28aea"
+        ],
+        "light": [
+          "#f2f0f7",
+          "#fcfcfd",
+          "#e3ddee",
+          "#47136c"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -160,6 +174,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#091213",
+          "#112225",
+          "#183035",
+          "#8aeae7"
+        ],
+        "light": [
+          "#eff6f8",
+          "#fbfdfd",
+          "#dcecef",
+          "#136c69"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -178,6 +206,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#150d11",
+          "#21141c",
+          "#2f1d28",
+          "#ea8ab2"
+        ],
+        "light": [
+          "#f6f1f4",
+          "#fdfcfd",
+          "#ecdfe7",
+          "#6c1338"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -196,6 +238,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#0d1415",
+          "#142021",
+          "#1d2e2f",
+          "#eab28a"
+        ],
+        "light": [
+          "#f1f6f6",
+          "#fcfdfd",
+          "#dfebec",
+          "#6c3813"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -214,6 +270,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#0d1014",
+          "#151a20",
+          "#1f252e",
+          "#8ae2ea"
+        ],
+        "light": [
+          "#f1f3f6",
+          "#fcfcfd",
+          "#e0e5eb",
+          "#13656c"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -232,6 +302,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#16120b",
+          "#241d11",
+          "#342a19",
+          "#eab28a"
+        ],
+        "light": [
+          "#f8f5f0",
+          "#fdfdfc",
+          "#eee8dd",
+          "#6c3813"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -250,6 +334,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#160b0c",
+          "#231214",
+          "#321a1c",
+          "#eaad8a"
+        ],
+        "light": [
+          "#f7f0f0",
+          "#fdfcfc",
+          "#eedddf",
+          "#6c3413"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -268,6 +366,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#0a1417",
+          "#102025",
+          "#172e36",
+          "#8aeada"
+        ],
+        "light": [
+          "#eff6f8",
+          "#fbfdfd",
+          "#dbebf0",
+          "#136c5e"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -286,6 +398,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#0c150d",
+          "#142115",
+          "#1d301e",
+          "#8aea8a"
+        ],
+        "light": [
+          "#f1f6f1",
+          "#fcfdfc",
+          "#dfece0",
+          "#136c13"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -304,6 +430,19 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#10141c",
+          "#18202bf5",
+          "#243040",
+          "#9ac7ff"
+        ],
+        "light": [
+          "#f4f7fc",
+          "#fffffff5",
+          "#e6edf7"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -322,6 +461,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#120f0f",
+          "#1d1818",
+          "#2a2222",
+          "#ea8a92"
+        ],
+        "light": [
+          "#f5f2f2",
+          "#fdfcfc",
+          "#e8e3e3",
+          "#6c131b"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -340,6 +493,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#000000",
+          "#020a02",
+          "#062006",
+          "#00ff00"
+        ],
+        "light": [
+          "#eaf0df",
+          "#f6f8ef",
+          "#dce7cc",
+          "#146c2e"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -358,6 +525,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#0b1011",
+          "#151f21",
+          "#1e2c2f",
+          "#8aeaba"
+        ],
+        "light": [
+          "#f1f5f6",
+          "#fcfdfd",
+          "#e0e9eb",
+          "#136c40"
+        ]
+      },
       "license": "MIT"
     },
     {
@@ -376,6 +557,20 @@
         "theme"
       ],
       "permissions": [],
+      "preview_colors": {
+        "dark": [
+          "#110d14",
+          "#1b1521",
+          "#261d2f",
+          "#ca8aea"
+        ],
+        "light": [
+          "#f4f1f6",
+          "#fcfcfd",
+          "#e6e0eb",
+          "#4f136c"
+        ]
+      },
       "license": "MIT"
     }
   ]

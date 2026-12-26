@@ -76,6 +76,36 @@ PRESERVED_MANUAL_FIELDS = (
     "release_notes",
 )
 _CSS_COMMENT_RE = re.compile(r"/\*\s*(.*?)\s*\*/", re.S)
+_CSS_RULE_RE = re.compile(r"([^{}]+)\{([^{}]+)\}", re.S)
+_CSS_VAR_RE = re.compile(r"(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);")
+_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{3,8}$")
+_PALETTE_KEYS = ("--bsm-page", "--bsm-surface", "--bsm-surface-raised", "--bsm-accent")
+
+
+def _extract_theme_palette(text: str) -> dict[str, list[str]]:
+    palette: dict[str, list[str]] = {}
+    for selector, body in _CSS_RULE_RE.findall(text):
+        sel_lower = selector.lower()
+        mode: str | None = None
+        if 'data-mode="dark"' in sel_lower or "data-mode='dark'" in sel_lower:
+            mode = "dark"
+        elif 'data-mode="light"' in sel_lower or "data-mode='light'" in sel_lower:
+            mode = "light"
+        elif ":root" in sel_lower:
+            mode = "default"
+        if mode is None:
+            continue
+        vars_found: dict[str, str] = {}
+        for var_name, raw_val in _CSS_VAR_RE.findall(body):
+            val = raw_val.strip()
+            if _HEX_COLOR_RE.match(val):
+                vars_found[var_name.lower()] = val
+        colors = [vars_found[k] for k in _PALETTE_KEYS if k in vars_found]
+        if len(colors) >= 2 and mode not in palette:
+            palette[mode] = colors
+    if "dark" in palette or "light" in palette:
+        palette.pop("default", None)
+    return palette
 
 
 def _sha256_file(path: Path) -> str:
@@ -276,6 +306,7 @@ def _extract_theme_metadata(css_path: Path) -> dict[str, Any]:
         "author": "dmedina559",
         "description": description or f"{default_name} custom theme for BSM.",
         "categories": sorted(categories),
+        "preview_colors": _extract_theme_palette(text),
     }
 
 
@@ -401,6 +432,8 @@ def _scan_themes(
             ),
             "permissions": [],
         }
+        if meta.get("preview_colors"):
+            entry["preview_colors"] = meta["preview_colors"]
         if prev.get("license"):
             entry["license"] = str(prev["license"])
         elif default_license:
