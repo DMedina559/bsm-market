@@ -1,0 +1,118 @@
+{
+  "plugins": [
+    {
+      "id": "api_docs_generator",
+      "name": "API Docs Generator",
+      "version": "1.4.0",
+      "author": "dmedina559",
+      "description": "A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events.",
+      "artifact": "api_docs_generator.py",
+      "artifact_type": "py",
+      "sha256": "7c51bc739212eeb570d4676a800f7049dd0ef95d51c1fe2471d8eda05beece5c",
+      "categories": [
+        "events",
+        "scheduled-tasks"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "id": "config_editor",
+      "name": "Config Editor",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "Edit server configuration options, variables, and secrets under config/default.",
+      "artifact": "config_editor.py",
+      "artifact_type": "py",
+      "sha256": "3e3dcb862f6b325dd00cfa0bd20cc29e8d4b80f8ee9ee9ca67b62b4473eecd22",
+      "categories": [
+        "custom-ui",
+        "events"
+      ],
+      "permissions": [
+        "path:servers",
+        "servers:read"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "dynamic_page_test",
+      "name": "Dynamic Page Test",
+      "version": "1.2.0",
+      "author": "dmedina559",
+      "description": "A plugin to test all Dynamic Page UI components.",
+      "artifact": "dynamic_page_test.py",
+      "artifact_type": "py",
+      "sha256": "2d6b7c402f14058dcf891f84aedad26f87cf4a1f68e051dc6a124265e6ccbff9",
+      "categories": [
+        "custom-ui",
+        "events"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "id": "event_sender_plugin",
+      "name": "Event Sender",
+      "version": "1.4.0",
+      "author": "dmedina559",
+      "description": "A plugin that provides a web UI for sending custom plugin events.",
+      "artifact": "event_sender_plugin",
+      "artifact_type": "directory",
+      "categories": [
+        "events"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "id": "gamertag_lookup",
+      "name": "Gamertag Lookup",
+      "version": "0.1.1",
+      "author": "dmedina559",
+      "description": "Look up Xbox gamertags and bulk import verified XUIDs.",
+      "artifact": "gamertag_lookup.py",
+      "artifact_type": "py",
+      "sha256": "35e5890b78d3791af20a40bf44d4f34787159d2723fe0d79064daa7d656a0120",
+      "categories": [
+        "credentials",
+        "custom-ui",
+        "settings"
+      ],
+      "permissions": [
+        "players:manage"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "ping_plugin",
+      "name": "Ping Example",
+      "version": "2.1.0",
+      "author": "dmedina559",
+      "description": "Publish a typed ping after server startup.",
+      "artifact": "ping_plugin.py",
+      "artifact_type": "py",
+      "sha256": "aa9480e9d61f5d98fef0411af32c5a3607f4f98d8a76f85bb1704a2274d427f0",
+      "categories": [
+        "events"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "id": "pong_plugin",
+      "name": "Pong Example",
+      "version": "2.1.0",
+      "author": "dmedina559",
+      "description": "Log server pings from the ping example.",
+      "artifact": "pong_plugin.py",
+      "artifact_type": "py",
+      "sha256": "053f176af1b04d517817b5823643b39fed328f997de29fbfb6cc0b57e31fb9d8",
+      "categories": [
+        "events"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    }
+  ]
+}
