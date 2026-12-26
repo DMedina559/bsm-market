@@ -9,7 +9,7 @@
       "description": "A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events.",
       "artifact": "plugins/api_docs_generator.py",
       "artifact_type": "py",
-      "sha256": "472d252f8873c89a7919c67fb44a656a6b215ffdc4a4dafd0c503394f5a41e06",
+      "sha256": "8ec1bf02f253e5ea9e8a9555155b39660fd0989a0887453315ba500a202be922",
       "categories": [
         "developer",
         "events",
@@ -27,7 +27,7 @@
       "description": "Edit server configuration options, variables, and secrets under config/default.",
       "artifact": "plugins/config_editor.py",
       "artifact_type": "py",
-      "sha256": "88177c206f41afccf9dc28a7a43b2db3503e1a9491a2d255e2a914421436bd06",
+      "sha256": "ffd93b68a66da723b36264f61b265ae7eaadd033b5651475bbcf0de91a3cf262",
       "categories": [
         "api-routes",
         "custom-ui",
@@ -48,7 +48,7 @@
       "description": "Reference plugin exercising Native JSON UI Schema 2.0.0 components and actions.",
       "artifact": "plugins/dynamic_page_test.py",
       "artifact_type": "py",
-      "sha256": "baa7242e8f9dc02e3fbfce1f2f8a49fd9af50024674676940210d786e021eb77",
+      "sha256": "4cc0a3944b8e44f91d765dad24921b76e20edc5ea4af49a812111663c3b4965b",
       "categories": [
         "api-routes",
         "custom-ui",
@@ -86,7 +86,7 @@
       "description": "Look up Xbox gamertags and bulk import verified XUIDs.",
       "artifact": "plugins/gamertag_lookup.py",
       "artifact_type": "py",
-      "sha256": "5b81ba78ddf594144dd3e493d5a5a6c209f1ab69157aea44988a3b18a4c28c6f",
+      "sha256": "b2e20a5254a78a4bddfbfb5e3465926b47703b1aa70618e51b91b6cf7fb15df8",
       "categories": [
         "api-routes",
         "credentials",
@@ -132,7 +132,7 @@
       "description": "Publish a typed ping after server startup.",
       "artifact": "plugins/ping_plugin.py",
       "artifact_type": "py",
-      "sha256": "77ddc2d7ed4f98c07ae5c0e3030c2c096fbd57d3050b646bd639bf990d747100",
+      "sha256": "dfea32f6722fac5ab30a7b32e3df1ed7f7c9e1be48d6bb513e9621256053b12c",
       "categories": [
         "events",
         "examples"
@@ -149,7 +149,7 @@
       "description": "Log server pings from the ping example.",
       "artifact": "plugins/pong_plugin.py",
       "artifact_type": "py",
-      "sha256": "8400957dc39fdeebfdd76358847c810b95b4d2a6668f1f7090bf4efc8fb23eb4",
+      "sha256": "4e28972362a2bd7dc9b87d3c2e92c05d29607e954dbf315bed8edb2b4a1c15b2",
       "categories": [
         "events",
         "examples"
@@ -166,7 +166,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/amethyst.css",
       "artifact_type": "css",
-      "sha256": "3e45df4d19e7b551d9b87aa87e3ca9dc5a70dd015f3da31c380e1d014bc0e0d9",
+      "sha256": "c7b40f37980d2e139e481a08af17aa711f763528105206810ae26e7438f7c569",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -198,7 +198,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/ancient_city.css",
       "artifact_type": "css",
-      "sha256": "ef057353ae8e7618cb6d13822504afbc02aecf4244f7ba4ef838c9935cda0847",
+      "sha256": "a6e4ebd28da3742e7200154177ec202a35db9300d799ed275fef67150996403b",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -230,7 +230,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/cherry_grove.css",
       "artifact_type": "css",
-      "sha256": "463d9a361e8e9b46683b974a53dec7260ffcf1bbb58170053d62cf999686f042",
+      "sha256": "6676f7af1403e9ba5ce5f799d08fba824a95f7544c0611021051f06ef4042533",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -262,7 +262,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/copper_workshop.css",
       "artifact_type": "css",
-      "sha256": "537f8869a24b5e2716949f98d53030b412912be3c90ebb680240433c38877daf",
+      "sha256": "75b27a5c26a7fb51d5e0fdfad2aa2c267fb676b7eac91f5d258a8b4a7fb692d9",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -294,7 +294,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/deepslate.css",
       "artifact_type": "css",
-      "sha256": "65a2c0f86b71da0b4bfb66bdcce3560bde4ca4ae6621f94660fa681cafced903",
+      "sha256": "d9e878b7af5b3087e82d6b1510bea33fb93d9c864f36d5e5bf5771d40161dce1",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -326,7 +326,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/desert_temple.css",
       "artifact_type": "css",
-      "sha256": "985be9c7ac5b3d2a0d34d9b35bc34d4cd4a4b556ccbdd1b7e04321d53a086a10",
+      "sha256": "3962ef8480c38ea78023f0d65dc0125230e060e2f161412296c28ac5a9038793",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -358,7 +358,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/nether.css",
       "artifact_type": "css",
-      "sha256": "487fb13507622373143652489e25ce9435840c7d2675d35a3aa372e78f5256fe",
+      "sha256": "e46053aa2359111eda00fb26dd40e4c5b5e05fa8a654a6b935c3fda70c713c25",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -390,7 +390,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/ocean_monument.css",
       "artifact_type": "css",
-      "sha256": "034985999f52a6862ed409939494d3dd713ea031b4aea5dcccef590b16519a9c",
+      "sha256": "033a1f2f287a6e9a927fde8c30cb28c396656074aaef19780f923561787bb3ef",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -422,7 +422,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/overworld_classic.css",
       "artifact_type": "css",
-      "sha256": "01bcb1009b4161f48e311e1e9405072fd3addf54f30ae41eecefa273035a3056",
+      "sha256": "5f1e635bbdeeffa5f791469ce640dd8c6e47346edc9ae4c17e78cbabefecc1b9",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -454,7 +454,7 @@
       "description": "install as themes/pride.css. * Semantic tokens support both display modes and both density settings. * Rainbow motion stops when reduced motion is requested. Panorama remains * controlled by Appearance; its background takes priority when enabled.",
       "artifact": "themes/pride.css",
       "artifact_type": "css",
-      "sha256": "862108f54916f3d54ae240b05346e8e1a69ce57646da7c79cbeb8dfab09a6ed6",
+      "sha256": "ccc549eae52fa3206ee55b96078e07b5a4a1dae7bffad72512ca1a1a3a788cfd",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -485,7 +485,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/redstone.css",
       "artifact_type": "css",
-      "sha256": "a37ee5b0212e479ac9c749b9526b5f69322652744946e08dc70c512461f0d025",
+      "sha256": "96fbc17838c0f8ba777317faf2c7abdb8fcf61e0c28439f6b32d4a6d64841c10",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -517,7 +517,7 @@
       "description": "install as themes/retro_linux_console.css. * Dark mode preserves the green terminal look; light mode uses a paper terminal. * Shared density and panorama controls remain managed by Appearance.",
       "artifact": "themes/retro_linux_console.css",
       "artifact_type": "css",
-      "sha256": "1754cf21246fd64e4947cbc56a0584ee2d2b40d88e38dd55af4cf70b37b62981",
+      "sha256": "0cf82f6376d78454bf90284caeab4b52ca737fe1019a303eca57ac5eb04bd398",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -549,7 +549,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/snowy_taiga.css",
       "artifact_type": "css",
-      "sha256": "fae9dd13fa3f8c759c2934482d71c06b856503e31ae4f9a3e0a16b7033f3fb1b",
+      "sha256": "78f15ef4961ce562bae4b77b0568eb61d55a454ecc9dd35b3b75fe8efccf2200",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -581,7 +581,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/the_end.css",
       "artifact_type": "css",
-      "sha256": "254ea7b590fb1a05626ade24ad1c34d302a188fd3faa3413d5eb5bb7ce5b45e2",
+      "sha256": "485cc4b08ff0a0a76e9d2e3976569540fddae58899f177184639c40492d46f3b",
       "categories": [
         "dark-mode",
         "light-mode",
