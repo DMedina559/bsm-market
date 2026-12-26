@@ -23,9 +23,11 @@ In Bedrock Server Manager, open **Global → BSM Marketplace → Manage Sources 
 
 ### Required Permissions
 
-- **Browse sources & catalog**: `plugins:read`
-- **Manage sources & install/upgrade plugins**: `plugins:manage`
-- **Install/upgrade themes**: `settings:manage`
+- **Browse sources & catalog**: `marketplace:read`
+- **Add, edit, and sync sources**: `marketplace:manage`
+- **Delete sources**: `marketplace:delete`
+- **Install or upgrade plugins**: `plugins:manage`
+- **Install or upgrade themes**: `themes:manage`
 
 ## Available Plugins
 
