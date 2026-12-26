@@ -33,13 +33,24 @@ In Bedrock Server Manager, open **Global → BSM Marketplace → Manage Sources 
 
 | Plugin | Version | Type | Permissions | Description |
 | --- | --- | --- | --- | --- |
-| **API Docs Generator** (`api_docs_generator`) | `1.4.0` | `.py` | — | Automatically generates Markdown documentation for registered plugin APIs and application events. |
-| **Config Editor** (`config_editor`) | `1.0.0` | `.py` | `path:servers`, `servers:read` | Edit server configuration options, variables, and secrets under `config/default`. |
-| **Dynamic Page Test** (`dynamic_page_test`) | `1.2.0` | `.py` | — | Reference plugin exercising all Dynamic Page UI components. |
-| **Event Sender** (`event_sender_plugin`) | `1.4.0` | package | — | Provides a web UI for triggering custom plugin events. |
-| **Gamertag Lookup** (`gamertag_lookup`) | `0.1.1` | `.py` | `players:manage` | Look up Xbox gamertags and bulk import verified XUIDs. |
-| **Ping Example** (`ping_plugin`) | `2.1.0` | `.py` | — | Example plugin that publishes a typed ping event after server startup. |
-| **Pong Example** (`pong_plugin`) | `2.1.0` | `.py` | — | Example plugin that logs ping events emitted by `ping_plugin`. |
+| **API Docs Generator** (`api_docs_generator`) | `1.4.1` | `.py` | — | Automatically generates Markdown documentation for registered plugin APIs and application events. |
+| **Config Editor** (`config_editor`) | `1.1.0` | `.py` | `path:servers`, `servers:read` | Edit server configuration options, variables, and secrets under `config/default`. |
+| **Dynamic Page Test** (`dynamic_page_test`) | `2.0.0` | `.py` | — | Reference plugin exercising Native JSON UI Schema 2.0.0 components and actions. |
+| **Friends List** (`friends_list`) | `1.1.0` | `.py` | — | Manage friends, send and respond to friend requests, block users, and share status notes through a Native JSON UI. |
+| **Gamertag Lookup** (`gamertag_lookup`) | `0.2.0` | `.py` | `players:manage` | Look up Xbox gamertags and bulk import verified XUIDs. |
+| **NetherNet Hibernation** (`nethernet_hibernation`) | `1.1.2` | `.py` | `diagnostics:read`, `properties:read`, `servers:lifecycle`, `servers:read` | Zero-player BDS hibernation with instant NetherNet discovery response and seamless on-demand wake on Minecraft join. |
+| **Ping Example** (`ping_plugin`) | `2.1.1` | `.py` | — | Example plugin that publishes a typed ping event after server startup. |
+| **Pong Example** (`pong_plugin`) | `2.1.1` | `.py` | — | Example plugin that logs ping events emitted by `ping_plugin`. |
+
+### Gamertag Lookup Custom Provider Keys
+
+Built-in provider tokens (`geysermc_token`, `playerdb_token`) are configured in **Administration → Credentials**. If you add an authenticated custom lookup provider in **Plugin Settings**, store its API key as a protected key file under your BSM config directory:
+
+```text
+<config_dir>/credentials/plugins/gamertag_lookup/providers/provider-<id>/host-<hostname>.key
+```
+
+The filename binds the secret to both the provider `id` and HTTPS `hostname` so changing either cannot forward the key to a different host.
 
 ## Available Themes
 

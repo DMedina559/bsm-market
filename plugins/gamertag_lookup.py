@@ -27,7 +27,7 @@ from bedrock_server_manager.models import (
     PlayerPayload,
 )
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 CREDENTIALS_PAGE = "Administration → Credentials"
 MAX_TAGS = 50
 MAX_INPUT = 4096
@@ -356,7 +356,7 @@ def valid_xuid(value: object) -> bool:
 
 
 class GamertagLookupPlugin(PluginBase):
-    """Resolve and import Xbox players without requiring a server join."""
+    """Look up Xbox gamertags and bulk import verified XUIDs."""
 
     version = VERSION
     settings_model = GamertagLookupSettings
@@ -445,7 +445,7 @@ class GamertagLookupPlugin(PluginBase):
             except Exception as error:
                 self.logger.warning("Could not load custom provider key (%s).", type(error).__name__)
                 raise CredentialUnavailable(
-                    f"Missing or invalid custom provider key: credentials/plugins/gamertag_lookup/{filename}. "
+                    f"Missing or invalid custom provider key: credentials/plugins/{self._plugin_id}/{filename}. "
                     "Configure the key for this provider origin; request not sent."
                 ) from None
         prefix = provider.auth.prefix
@@ -745,6 +745,18 @@ class GamertagLookupPlugin(PluginBase):
                 )
                 return batch.imported
 
+        @self.router.post(
+            "/clear", operation_id="gamertag_lookup_clear",
+        )
+        async def clear_results(
+            response: Response,
+            user: UserResponse = Security(require_permissions, scopes=self._http_scopes),
+        ) -> dict[str, str]:
+            response.headers["Cache-Control"] = "no-store"
+            async with self._lock:
+                self._batches.pop(user.id, None)
+            return {"status": "success", "message": "Cleared lookup results."}
+
     def _page(self, batch: Batch | None, settings: GamertagLookupSettings) -> dict:
         providers = settings.enabled_providers()
         selected = batch.provider if batch and batch.provider in providers else settings.default_provider
@@ -802,6 +814,13 @@ class GamertagLookupPlugin(PluginBase):
                     "rows": table_rows,
                 }},
             ]
+            clear_button = {"type": "Button", "props": {
+                "label": "Clear Results", "icon": "X", "variant": "secondary",
+                "onClickAction": {
+                    "type": "api_call", "endpoint": API_PATH + "/clear",
+                    "refresh": True,
+                },
+            }}
             if batch.imported:
                 result = batch.imported.result
                 variant = (
@@ -814,14 +833,20 @@ class GamertagLookupPlugin(PluginBase):
                     "variant": variant,
                     "message": result.message,
                 }})
+                result_children.append(clear_button)
             elif players:
-                result_children.append({"type": "Button", "props": {
-                    "label": f"Add {len(players)} Player(s) to Database", "icon": "Save", "variant": "success",
-                    "onClickAction": {
-                        "type": "api_call", "endpoint": API_PATH + "/import",
-                        "payload": {"batch_id": batch.batch_id}, "refresh": True,
-                        "confirm": "Add or update the verified players in BSM's central player database?",
-                    },
-                }})
+                result_children.append({"type": "Row", "props": {"gap": "10px"}, "children": [
+                    {"type": "Button", "props": {
+                        "label": f"Add {len(players)} Player(s) to Database", "icon": "Save", "variant": "success",
+                        "onClickAction": {
+                            "type": "api_call", "endpoint": API_PATH + "/import",
+                            "payload": {"batch_id": batch.batch_id}, "refresh": True,
+                            "confirm": "Add or update the verified players in BSM's central player database?",
+                        },
+                    }},
+                    clear_button,
+                ]})
+            else:
+                result_children.append(clear_button)
             children.append({"type": "Card", "props": {"title": "Lookup Results", "icon": "Users"}, "children": result_children})
         return {"title": "Gamertag Lookup", "initialValues": {"provider": selected}, "description": "Resolve Xbox XUIDs and register players in BSM without requiring them to join a server.", "body": {"type": "Container", "children": children}}

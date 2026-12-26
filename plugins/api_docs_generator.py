@@ -12,13 +12,14 @@ from bedrock_server_manager.plugins.api_types import API_METHODS
 
 
 class APIDocsGenerator(PluginBase):
-    """Generate navigable plugin API, model, and event references."""
+    """A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events."""
 
-    version = "1.4.0"
+    version = "1.4.1"
     permissions = []
     author = "dmedina559"
     description = "A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events."
     name = "API Docs Generator"
+    categories = ["developer"]
 
     @app_event("on_load")
     async def plugin_loaded(self):
@@ -50,6 +51,8 @@ class APIDocsGenerator(PluginBase):
         """Document the live core event contracts, including non-API emitters."""
         events = []
         for definition in builtin_events.catalog().events:
+            if not definition.public and definition.phase != "lifecycle":
+                continue
             parameters: dict[str, dict[str, Any]] = {}
             occurrences: dict[str, int] = {}
             models = builtin_events.payload_models(definition.name)
@@ -128,7 +131,7 @@ class APIDocsGenerator(PluginBase):
             "> _Generated from registered core contracts._",
             "\n---",
             "This list contains all functions available to plugins via the `self.api` object.",
-            "For an updated list of available APIs, please download and run the [api_docs_generator](https://github.com/DMedina559/bedrock-server-manager/blob/main/plugins/api_docs_generator.py) plugin.",
+            "For an updated list of available APIs, please download and run the [api_docs_generator](https://github.com/DMedina559/bsm-market/blob/main/plugins/api_docs_generator.py) plugin.",
         ]
 
         sorted_api_list = sorted(

@@ -34,37 +34,48 @@ IGNORED_DIRS = frozenset(
 )
 
 PLUGIN_SCOPE_MAP: dict[str, str] = {
-    "SERVERS_READ": "servers:read",
-    "SERVERS_CONTROL": "servers:control",
-    "SERVERS_CONFIGURE": "servers:configure",
-    "SERVERS_CREATE": "servers:create",
-    "SERVERS_DELETE": "servers:delete",
-    "SERVERS_CONSOLE": "servers:console",
-    "BACKUPS_READ": "backups:read",
-    "BACKUPS_MANAGE": "backups:manage",
-    "WORLDS_READ": "worlds:read",
-    "WORLDS_MANAGE": "worlds:manage",
-    "ADDONS_READ": "addons:read",
-    "ADDONS_MANAGE": "addons:manage",
-    "PLAYERS_READ": "players:read",
-    "PLAYERS_MANAGE": "players:manage",
-    "SETTINGS_READ": "settings:read",
-    "SETTINGS_MANAGE": "settings:manage",
-    "PLUGINS_READ": "plugins:read",
-    "PLUGINS_MANAGE": "plugins:manage",
-    "SCHEDULES_READ": "schedules:read",
-    "SCHEDULES_MANAGE": "schedules:manage",
-    "USERS_READ": "users:read",
-    "USERS_MANAGE": "users:manage",
-    "AUDIT_READ": "audit:read",
-    "DIAGNOSTICS_READ": "diagnostics:read",
     "PATH_SERVERS": "path:servers",
     "PATH_BACKUPS": "path:backups",
     "PATH_CONTENT": "path:content",
-    "PATH_CONFIG": "path:config",
-    "PATH_LOGS": "path:logs",
     "PATH_DOWNLOADS": "path:downloads",
     "PATH_THEMES": "path:themes",
+    "HEALTH_READ": "health:read",
+    "RUNTIME_METRICS": "runtime:metrics",
+    "SERVERS_READ": "servers:read",
+    "SERVERS_INSPECT": "servers:inspect",
+    "SERVERS_LOGS": "servers:logs",
+    "SERVERS_COMMAND": "servers:command",
+    "SERVERS_LIFECYCLE": "servers:lifecycle",
+    "SERVERS_CONFIGURE": "servers:configure",
+    "SERVERS_INSTALL": "servers:install",
+    "PROPERTIES_READ": "properties:read",
+    "PROPERTIES_MANAGE": "properties:manage",
+    "PERMISSIONS_READ": "permissions:read",
+    "PERMISSIONS_MANAGE": "permissions:manage",
+    "ALLOWLIST_READ": "allowlist:read",
+    "ALLOWLIST_MANAGE": "allowlist:manage",
+    "BANS_READ": "bans:read",
+    "BANS_MANAGE": "bans:manage",
+    "PLAYERS_READ": "players:read",
+    "PLAYERS_MANAGE": "players:manage",
+    "WORLDS_READ": "worlds:read",
+    "WORLDS_MANAGE": "worlds:manage",
+    "WORLDS_RESET": "worlds:reset",
+    "ADDONS_READ": "addons:read",
+    "ADDONS_MANAGE": "addons:manage",
+    "CONTENT_READ": "content:read",
+    "BACKUPS_READ": "backups:read",
+    "BACKUPS_CREATE": "backups:create",
+    "BACKUPS_RESTORE": "backups:restore",
+    "BACKUPS_MANAGE": "backups:manage",
+    "BACKUPS_PRUNE": "backups:prune",
+    "DOWNLOADS_PRUNE": "downloads:prune",
+    "SETTINGS_READ": "settings:read",
+    "SETTINGS_MANAGE": "settings:manage",
+    "PLUGINS_READ": "plugins:read",
+    "SCHEDULER_READ": "scheduler:read",
+    "DIAGNOSTICS_READ": "diagnostics:read",
+    "WEBSOCKET_SEND": "websocket:send",
 }
 
 PRESERVED_MANUAL_FIELDS = (
@@ -83,8 +94,9 @@ _PALETTE_KEYS = ("--bsm-page", "--bsm-surface", "--bsm-surface-raised", "--bsm-a
 
 
 def _extract_theme_palette(text: str) -> dict[str, list[str]]:
+    stripped = _CSS_COMMENT_RE.sub("", text)
     palette: dict[str, list[str]] = {}
-    for selector, body in _CSS_RULE_RE.findall(text):
+    for selector, body in _CSS_RULE_RE.findall(stripped):
         sel_lower = selector.lower()
         mode: str | None = None
         if 'data-mode="dark"' in sel_lower or "data-mode='dark'" in sel_lower:
@@ -386,10 +398,6 @@ def _scan_plugins(
             entry["license"] = str(prev["license"])
         if "license" not in entry and default_license:
             entry["license"] = default_license
-        if isinstance(prev.get("categories"), list):
-            entry["categories"] = sorted(
-                set(entry["categories"]) | {str(c) for c in prev["categories"] if c}
-            )
         for field in PRESERVED_MANUAL_FIELDS:
             if field in prev and prev[field] not in (None, "", []):
                 entry[field] = prev[field]

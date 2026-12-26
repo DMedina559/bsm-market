@@ -12,7 +12,12 @@ from fastapi import APIRouter, HTTPException, Query, Security
 from fastapi.responses import JSONResponse
 from pydantic import Field
 
-from bedrock_server_manager import PluginBase, PluginScope, app_event
+from bedrock_server_manager import (
+    PluginBase,
+    PluginScope,
+    app_event,
+    require_permissions,
+)
 from bedrock_server_manager.models import (
     APIRequest,
     GetValidServerNamesRequest,
@@ -20,7 +25,6 @@ from bedrock_server_manager.models import (
     SuccessResponse,
 )
 from bedrock_server_manager.utils.io import save_json
-from bedrock_server_manager.web.deps.auth import require_permissions
 
 EditableFile = Literal[
     "permissions.json",
@@ -146,10 +150,10 @@ async def write_document(root: Path, request: SaveRequest) -> str:
 
 
 class ConfigEditorPlugin(PluginBase):
-    """Expose an admin-only editor through BSM's JSON UI."""
+    """Edit server configuration options, variables, and secrets under config/default."""
 
     name = "Config Editor"
-    version = "1.0.0"
+    version = "1.1.0"
     author = "dmedina559"
     description = (
         "Edit server configuration options, variables, and secrets "
@@ -172,7 +176,9 @@ class ConfigEditorPlugin(PluginBase):
             prefix="/api/config-editor",
             tags=["Config Editor Plugin"],
             dependencies=[
-                Security(require_permissions, scopes=["plugin:config_editor:manage"]),
+                Security(
+                    require_permissions, scopes=[f"plugin:{self._plugin_id}:manage"]
+                ),
             ],
         )
         self.define_routes()
@@ -188,12 +194,13 @@ class ConfigEditorPlugin(PluginBase):
         base = await self.api.runtime.get_system_path("servers")
 
         def resolve():
+            resolved_base = base.resolve()
             root = base / server_name
             if root.is_symlink():
                 raise HTTPException(400, "Linked server directories are unsupported.")
 
             root = root.resolve()
-            if not root.is_relative_to(base) or not root.is_dir():
+            if not root.is_relative_to(resolved_base) or not root.is_dir():
                 raise HTTPException(404, "Server directory not found.")
             return root
 
@@ -232,140 +239,167 @@ class ConfigEditorPlugin(PluginBase):
             server: str | None = Query(None),
             filename: EditableFile = Query("permissions.json", alias="file"),
         ):
+            if not server:
+                return JSONResponse(
+                    {
+                        "title": "Script Configuration",
+                        "description": (
+                            "Edit server script permissions, variables, and secrets "
+                            "under config/default."
+                        ),
+                        "body": node(
+                            "EmptyState",
+                            {
+                                "icon": "Server",
+                                "title": "No server selected",
+                                "description": (
+                                    "Select a server from the sidebar to edit its "
+                                    "script configuration files."
+                                ),
+                            },
+                        ),
+                    },
+                    headers={"Cache-Control": "no-store"},
+                )
+
+            root = await self.server_root(server)
+            content, revision = await self.disk_operation(
+                read_document, root, filename
+            )
+
             children = [
                 node(
-                    "Text",
+                    "Select",
                     {
-                        "content": "Script Configuration",
-                        "variant": "h1",
+                        "id": "filename",
+                        "label": "Configuration file",
+                        "defaultValue": filename,
+                        "options": [
+                            {"label": name, "value": name} for name in FILES
+                        ],
+                        "helpText": (
+                            f"{server}/config/default/{filename}. "
+                            "Changing files or reloading discards unsaved edits."
+                        ),
+                        "onChangeAction": {
+                            "type": "navigate",
+                            "dynamicParam": "file",
+                        },
                     },
-                )
+                ),
             ]
 
-            if not server:
+            if filename == "secrets.json":
                 children.append(
                     node(
-                        "Text",
-                        {"content": ("Select a server from the sidebar.")},
+                        "Alert",
+                        {
+                            "variant": "warning",
+                            "title": "Sensitive configuration",
+                            "message": (
+                                "This document contains secrets. Its contents are "
+                                "visible in this editor and to administrators."
+                            ),
+                        },
                     )
                 )
-            else:
-                root = await self.server_root(server)
-                content, revision = await self.disk_operation(
-                    read_document, root, filename
+
+            if revision == "missing":
+                children.append(
+                    node(
+                        "Alert",
+                        {
+                            "variant": "info",
+                            "title": "File does not exist yet",
+                            "message": (
+                                f"{filename} has not been created yet. Saving will "
+                                "create it under config/default."
+                            ),
+                        },
+                    )
                 )
 
-                children.extend(
-                    [
-                        node(
-                            "Text",
-                            {
-                                "content": (
-                                    f"{server}/config/default/{filename}. "
-                                    "Changing files or reloading discards "
-                                    "unsaved edits."
-                                )
-                            },
-                        ),
-                        node(
-                            "Select",
-                            {
-                                "id": "filename",
-                                "label": "Configuration file",
-                                "value": filename,
-                                "options": [
-                                    {"label": name, "value": name} for name in FILES
-                                ],
-                                "onChangeAction": {
-                                    "type": "navigate",
-                                    "dynamicParam": "file",
-                                },
-                            },
-                        ),
-                    ]
-                )
-
-                if filename == "secrets.json":
-                    children.append(
-                        node(
-                            "Text",
-                            {
-                                "content": (
-                                    "This document contains secrets. "
-                                    "Its contents are visible in this "
-                                    "editor and to administrators."
-                                )
-                            },
-                        )
-                    )
-
-                if revision == "missing":
-                    children.append(
-                        node(
-                            "Text",
-                            {
-                                "content": (
-                                    "This file does not exist yet. "
-                                    "Saving will create it."
-                                )
-                            },
-                        )
-                    )
-
-                children.extend(
-                    [
-                        node(
-                            "Textarea",
-                            {
-                                "id": "content",
-                                "label": "JSON document",
-                                "value": content,
-                                "rows": 24,
-                            },
-                        ),
-                        node(
-                            "Button",
-                            {
-                                "label": "Save JSON",
-                                "onClickAction": {
-                                    "type": "api_call",
-                                    "endpoint": ("/api/config-editor/save"),
-                                    "includeFormState": True,
-                                    "refresh": True,
-                                    "payload": {
-                                        "server_name": server,
-                                        "filename": filename,
-                                        "content": content,
-                                        "revision": revision,
+            children.extend(
+                [
+                    node(
+                        "Textarea",
+                        {
+                            "id": "content",
+                            "label": "JSON document",
+                            "defaultValue": content,
+                            "rows": 24,
+                            "helpText": (
+                                "Changes are written to disk. Restart the server "
+                                "if required by its scripts."
+                            ),
+                        },
+                    ),
+                    node(
+                        "Row",
+                        {"gap": "10px"},
+                        children=[
+                            node(
+                                "Button",
+                                {
+                                    "label": "Save JSON",
+                                    "icon": "Save",
+                                    "variant": "primary",
+                                    "onClickAction": {
+                                        "type": "api_call",
+                                        "endpoint": "/api/config-editor/save",
+                                        "includeFormState": True,
+                                        "refresh": True,
+                                        "payload": {
+                                            "server_name": server,
+                                            "filename": filename,
+                                            "content": content,
+                                            "revision": revision,
+                                        },
                                     },
                                 },
-                            },
-                        ),
-                        node(
-                            "Button",
-                            {
-                                "label": ("Reload file — discard edits"),
-                                "onClickAction": {
-                                    "type": "navigate",
-                                    "params": {"reload": os.urandom(8).hex()},
+                            ),
+                            node(
+                                "Button",
+                                {
+                                    "label": "Reload file",
+                                    "icon": "RotateCcw",
+                                    "variant": "secondary",
+                                    "onClickAction": {
+                                        "type": "navigate",
+                                        "params": {"reload": os.urandom(8).hex()},
+                                        "confirm": {
+                                            "title": "Discard unsaved edits?",
+                                            "message": (
+                                                f"Reload {filename} from disk and "
+                                                "discard any unsaved changes?"
+                                            ),
+                                            "confirmLabel": "Discard & Reload",
+                                            "variant": "danger",
+                                        },
+                                    },
                                 },
-                            },
-                        ),
-                        node(
-                            "Text",
-                            {
-                                "content": (
-                                    "Changes are written to disk. "
-                                    "Restart the server if required "
-                                    "by its scripts."
-                                )
-                            },
-                        ),
-                    ]
-                )
+                            ),
+                        ],
+                    ),
+                ]
+            )
 
             return JSONResponse(
-                node("Container", children=children),
+                {
+                    "title": f"Script Configuration — {server}",
+                    "description": (
+                        f"Editing {server}/config/default/{filename}."
+                    ),
+                    "initialValues": {
+                        "filename": filename,
+                        "content": content,
+                    },
+                    "body": node(
+                        "Card",
+                        {"title": filename, "icon": "FileText"},
+                        children=children,
+                    ),
+                },
                 headers={"Cache-Control": "no-store"},
             )
 

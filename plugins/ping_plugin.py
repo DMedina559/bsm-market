@@ -12,15 +12,22 @@ class PingPayload(BaseModel):
 
 
 class PingPlugin(PluginBase):
-    version = "2.1.0"
+    """Publish a typed ping after server startup."""
+
+    version = "2.1.1"
     permissions = []
     author = "dmedina559"
     name = "Ping Example"
     description = "Publish a typed ping after server startup."
+    categories = ["examples"]
 
     @app_event("on_load")
     async def loaded(self, **kwargs):
-        self.api.events.define("ping_plugin:ping", PingPayload)
+        self.api.events.define(
+            "ping_plugin:ping",
+            PingPayload,
+            description="Emitted after a Bedrock server starts successfully.",
+        )
 
     @app_event("after_server_start")
     async def send_ping_event(

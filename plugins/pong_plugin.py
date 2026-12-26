@@ -4,11 +4,14 @@ from bedrock_server_manager import PluginBase, app_event
 
 
 class PongPlugin(PluginBase):
-    version = "2.1.0"
+    """Log server pings from the ping example."""
+
+    version = "2.1.1"
     permissions = []
     author = "dmedina559"
     name = "Pong Example"
     description = "Log server pings from the ping example."
+    categories = ["examples"]
     dependencies = ["ping_plugin"]
 
     @app_event("ping_plugin:ping")
