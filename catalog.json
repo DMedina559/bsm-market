@@ -58,23 +58,6 @@
     },
     {
       "kind": "plugin",
-      "id": "event_sender_plugin",
-      "name": "Event Sender",
-      "version": "1.4.0",
-      "author": "dmedina559",
-      "description": "A plugin that provides a web UI for sending custom plugin events.",
-      "artifact": "plugins/event_sender_plugin",
-      "artifact_type": "directory",
-      "categories": [
-        "api-routes",
-        "custom-ui",
-        "events"
-      ],
-      "permissions": [],
-      "license": "MIT"
-    },
-    {
-      "kind": "plugin",
       "id": "gamertag_lookup",
       "name": "Gamertag Lookup",
       "version": "0.1.1",
