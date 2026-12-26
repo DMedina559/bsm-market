@@ -1,12 +1,13 @@
 {
-  "plugins": [
+  "items": [
     {
+      "kind": "plugin",
       "id": "api_docs_generator",
       "name": "API Docs Generator",
       "version": "1.4.0",
       "author": "dmedina559",
       "description": "A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events.",
-      "artifact": "api_docs_generator.py",
+      "artifact": "plugins/api_docs_generator.py",
       "artifact_type": "py",
       "sha256": "7c51bc739212eeb570d4676a800f7049dd0ef95d51c1fe2471d8eda05beece5c",
       "categories": [
@@ -17,15 +18,17 @@
       "license": "MIT"
     },
     {
+      "kind": "plugin",
       "id": "config_editor",
       "name": "Config Editor",
       "version": "1.0.0",
       "author": "dmedina559",
       "description": "Edit server configuration options, variables, and secrets under config/default.",
-      "artifact": "config_editor.py",
+      "artifact": "plugins/config_editor.py",
       "artifact_type": "py",
       "sha256": "3e3dcb862f6b325dd00cfa0bd20cc29e8d4b80f8ee9ee9ca67b62b4473eecd22",
       "categories": [
+        "api-routes",
         "custom-ui",
         "events"
       ],
@@ -36,15 +39,17 @@
       "license": "MIT"
     },
     {
+      "kind": "plugin",
       "id": "dynamic_page_test",
       "name": "Dynamic Page Test",
       "version": "1.2.0",
       "author": "dmedina559",
       "description": "A plugin to test all Dynamic Page UI components.",
-      "artifact": "dynamic_page_test.py",
+      "artifact": "plugins/dynamic_page_test.py",
       "artifact_type": "py",
       "sha256": "2d6b7c402f14058dcf891f84aedad26f87cf4a1f68e051dc6a124265e6ccbff9",
       "categories": [
+        "api-routes",
         "custom-ui",
         "events"
       ],
@@ -52,29 +57,34 @@
       "license": "MIT"
     },
     {
+      "kind": "plugin",
       "id": "event_sender_plugin",
       "name": "Event Sender",
       "version": "1.4.0",
       "author": "dmedina559",
       "description": "A plugin that provides a web UI for sending custom plugin events.",
-      "artifact": "event_sender_plugin",
+      "artifact": "plugins/event_sender_plugin",
       "artifact_type": "directory",
       "categories": [
+        "api-routes",
+        "custom-ui",
         "events"
       ],
       "permissions": [],
       "license": "MIT"
     },
     {
+      "kind": "plugin",
       "id": "gamertag_lookup",
       "name": "Gamertag Lookup",
       "version": "0.1.1",
       "author": "dmedina559",
       "description": "Look up Xbox gamertags and bulk import verified XUIDs.",
-      "artifact": "gamertag_lookup.py",
+      "artifact": "plugins/gamertag_lookup.py",
       "artifact_type": "py",
       "sha256": "35e5890b78d3791af20a40bf44d4f34787159d2723fe0d79064daa7d656a0120",
       "categories": [
+        "api-routes",
         "credentials",
         "custom-ui",
         "settings"
@@ -85,12 +95,13 @@
       "license": "MIT"
     },
     {
+      "kind": "plugin",
       "id": "ping_plugin",
       "name": "Ping Example",
       "version": "2.1.0",
       "author": "dmedina559",
       "description": "Publish a typed ping after server startup.",
-      "artifact": "ping_plugin.py",
+      "artifact": "plugins/ping_plugin.py",
       "artifact_type": "py",
       "sha256": "aa9480e9d61f5d98fef0411af32c5a3607f4f98d8a76f85bb1704a2274d427f0",
       "categories": [
@@ -100,16 +111,269 @@
       "license": "MIT"
     },
     {
+      "kind": "plugin",
       "id": "pong_plugin",
       "name": "Pong Example",
       "version": "2.1.0",
       "author": "dmedina559",
       "description": "Log server pings from the ping example.",
-      "artifact": "pong_plugin.py",
+      "artifact": "plugins/pong_plugin.py",
       "artifact_type": "py",
       "sha256": "053f176af1b04d517817b5823643b39fed328f997de29fbfb6cc0b57e31fb9d8",
       "categories": [
         "events"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "amethyst",
+      "name": "Amethyst",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/amethyst.css",
+      "artifact_type": "css",
+      "sha256": "c7b40f37980d2e139e481a08af17aa711f763528105206810ae26e7438f7c569",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "ancient_city",
+      "name": "Ancient City",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/ancient_city.css",
+      "artifact_type": "css",
+      "sha256": "a6e4ebd28da3742e7200154177ec202a35db9300d799ed275fef67150996403b",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "cherry_grove",
+      "name": "Cherry Grove",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/cherry_grove.css",
+      "artifact_type": "css",
+      "sha256": "6676f7af1403e9ba5ce5f799d08fba824a95f7544c0611021051f06ef4042533",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "copper_workshop",
+      "name": "Copper Workshop",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/copper_workshop.css",
+      "artifact_type": "css",
+      "sha256": "75b27a5c26a7fb51d5e0fdfad2aa2c267fb676b7eac91f5d258a8b4a7fb692d9",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "deepslate",
+      "name": "Deepslate",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/deepslate.css",
+      "artifact_type": "css",
+      "sha256": "d9e878b7af5b3087e82d6b1510bea33fb93d9c864f36d5e5bf5771d40161dce1",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "desert_temple",
+      "name": "Desert Temple",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/desert_temple.css",
+      "artifact_type": "css",
+      "sha256": "3962ef8480c38ea78023f0d65dc0125230e060e2f161412296c28ac5a9038793",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "nether",
+      "name": "Nether",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/nether.css",
+      "artifact_type": "css",
+      "sha256": "e46053aa2359111eda00fb26dd40e4c5b5e05fa8a654a6b935c3fda70c713c25",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "ocean_monument",
+      "name": "Ocean Monument",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/ocean_monument.css",
+      "artifact_type": "css",
+      "sha256": "033a1f2f287a6e9a927fde8c30cb28c396656074aaef19780f923561787bb3ef",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "overworld_classic",
+      "name": "Overworld Classic",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/overworld_classic.css",
+      "artifact_type": "css",
+      "sha256": "5f1e635bbdeeffa5f791469ce640dd8c6e47346edc9ae4c17e78cbabefecc1b9",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "pride",
+      "name": "Animated Pride",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "install as themes/pride.css. * Semantic tokens support both display modes and both density settings. * Rainbow motion stops when reduced motion is requested. Panorama remains * controlled by Appearance; its background takes priority when enabled.",
+      "artifact": "themes/pride.css",
+      "artifact_type": "css",
+      "sha256": "ccc549eae52fa3206ee55b96078e07b5a4a1dae7bffad72512ca1a1a3a788cfd",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "redstone",
+      "name": "Redstone",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/redstone.css",
+      "artifact_type": "css",
+      "sha256": "96fbc17838c0f8ba777317faf2c7abdb8fcf61e0c28439f6b32d4a6d64841c10",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "retro_linux_console",
+      "name": "Retro Linux Console",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "install as themes/retro_linux_console.css. * Dark mode preserves the green terminal look; light mode uses a paper terminal. * Shared density and panorama controls remain managed by Appearance.",
+      "artifact": "themes/retro_linux_console.css",
+      "artifact_type": "css",
+      "sha256": "0cf82f6376d78454bf90284caeab4b52ca737fe1019a303eca57ac5eb04bd398",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "snowy_taiga",
+      "name": "Snowy Taiga",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/snowy_taiga.css",
+      "artifact_type": "css",
+      "sha256": "78f15ef4961ce562bae4b77b0568eb61d55a454ecc9dd35b3b75fe8efccf2200",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
+      ],
+      "permissions": [],
+      "license": "MIT"
+    },
+    {
+      "kind": "theme",
+      "id": "the_end",
+      "name": "The End",
+      "version": "1.0.0",
+      "author": "dmedina559",
+      "description": "BSM custom theme. Supports light/dark mode and both densities.",
+      "artifact": "themes/the_end.css",
+      "artifact_type": "css",
+      "sha256": "485cc4b08ff0a0a76e9d2e3976569540fddae58899f177184639c40492d46f3b",
+      "categories": [
+        "dark-mode",
+        "light-mode",
+        "theme"
       ],
       "permissions": [],
       "license": "MIT"

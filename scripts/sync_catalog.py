@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize catalog.json from plugin source files without executing plugin code.
+"""Synchronize catalog.json from plugin and theme files without executing plugin code.
 
 Usage:
     python scripts/sync_catalog.py          # update catalog.json in place
@@ -12,6 +12,7 @@ import argparse
 import ast
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -20,11 +21,18 @@ ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = ROOT / "catalog.json"
 IGNORED_FILES = frozenset({"setup.py", "conftest.py", "__init__.py"})
 IGNORED_DIRS = frozenset(
-    {"scripts", ".git", ".github", "__pycache__", ".venv", "venv", "node_modules"}
+    {
+        "scripts",
+        "themes",
+        ".git",
+        ".github",
+        "__pycache__",
+        ".venv",
+        "venv",
+        "node_modules",
+    }
 )
 
-# Fallback mapping of PluginScope enum names -> scope strings so the bot runs
-# in GitHub Actions without needing bedrock-server-manager installed.
 PLUGIN_SCOPE_MAP: dict[str, str] = {
     "SERVERS_READ": "servers:read",
     "SERVERS_CONTROL": "servers:control",
@@ -67,6 +75,7 @@ PRESERVED_MANUAL_FIELDS = (
     "tags",
     "release_notes",
 )
+_CSS_COMMENT_RE = re.compile(r"/\*\s*(.*?)\s*\*/", re.S)
 
 
 def _sha256_file(path: Path) -> str:
@@ -77,7 +86,17 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _extract_metadata(py_path: Path) -> dict[str, Any]:
+def _default_repo_license() -> str | None:
+    license_file = ROOT / "LICENSE"
+    if not license_file.is_file():
+        return None
+    first_line = license_file.read_text(encoding="utf-8").splitlines()[0].strip()
+    if "MIT License" in first_line:
+        return "MIT"
+    return None
+
+
+def _extract_plugin_metadata(py_path: Path) -> dict[str, Any]:
     source = py_path.read_text(encoding="utf-8-sig")
     tree = ast.parse(source, filename=str(py_path))
 
@@ -141,6 +160,8 @@ def _extract_metadata(py_path: Path) -> dict[str, Any]:
         detected_categories: set[str] = set()
         if "plugin-json-ui" in source:
             detected_categories.add("custom-ui")
+        if "APIRouter" in source:
+            detected_categories.add("api-routes")
 
         for stmt in node.body:
             if isinstance(stmt, ast.Assign):
@@ -227,40 +248,67 @@ def _extract_metadata(py_path: Path) -> dict[str, Any]:
     return {}
 
 
-def build_catalog() -> dict[str, Any]:
-    existing_by_id: dict[str, dict[str, Any]] = {}
-    if CATALOG_PATH.is_file():
-        try:
-            existing = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-            for item in existing.get("plugins", []):
-                if isinstance(item, dict) and item.get("id"):
-                    existing_by_id[str(item["id"])] = item
-        except (OSError, ValueError):
-            pass
+def _extract_theme_metadata(css_path: Path) -> dict[str, Any]:
+    text = css_path.read_text(encoding="utf-8-sig")
+    stem = css_path.stem
+    default_name = " ".join(part.capitalize() for part in re.split(r"[_-]+", stem) if part)
+    description = ""
+    match = _CSS_COMMENT_RE.search(text[:500])
+    if match:
+        comment = " ".join(match.group(1).split())
+        if "—" in comment:
+            left, _, right = comment.partition("—")
+            if left.strip():
+                default_name = left.strip()
+            description = right.strip()
+        else:
+            description = comment
 
-    plugins: list[dict[str, Any]] = []
-    for child in sorted(ROOT.iterdir(), key=lambda p: p.name.lower()):
+    categories: set[str] = {"theme"}
+    if 'data-mode="light"' in text or "data-mode='light'" in text:
+        categories.add("light-mode")
+    if 'data-mode="dark"' in text or "data-mode='dark'" in text:
+        categories.add("dark-mode")
+
+    return {
+        "name": default_name,
+        "version": "1.0.0",
+        "author": "dmedina559",
+        "description": description or f"{default_name} custom theme for BSM.",
+        "categories": sorted(categories),
+    }
+
+
+def _scan_plugins(
+    plugins_root: Path,
+    existing_by_key: dict[tuple[str, str], dict[str, Any]],
+    default_license: str | None,
+) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    if not plugins_root.is_dir():
+        return items
+    for child in sorted(plugins_root.iterdir(), key=lambda p: p.name.lower()):
         if child.name.startswith((".", "_")) or child.name in IGNORED_DIRS:
             continue
+        rel_artifact = child.relative_to(ROOT).as_posix()
         if child.is_file() and child.suffix.lower() == ".py":
             if child.name in IGNORED_FILES:
                 continue
-            meta = _extract_metadata(child)
+            meta = _extract_plugin_metadata(child)
             if not meta:
                 continue
             plugin_id = child.stem
             entry: dict[str, Any] = {
+                "kind": "plugin",
                 "id": plugin_id,
                 "name": str(meta.get("name") or plugin_id),
                 "version": str(meta.get("version") or "0.0.0"),
                 "author": str(meta.get("author") or ""),
                 "description": str(meta.get("description") or ""),
-                "artifact": child.name,
+                "artifact": rel_artifact,
                 "artifact_type": "py",
                 "sha256": _sha256_file(child),
-                "categories": sorted(
-                    {str(c) for c in (meta.get("categories") or [])}
-                ),
+                "categories": sorted({str(c) for c in (meta.get("categories") or [])}),
                 "permissions": sorted(
                     {str(p) for p in (meta.get("permissions") or [])}
                 ),
@@ -268,21 +316,31 @@ def build_catalog() -> dict[str, Any]:
             if meta.get("license"):
                 entry["license"] = str(meta["license"])
         elif child.is_dir() and (child / "__init__.py").is_file():
-            meta = _extract_metadata(child / "__init__.py")
+            meta = _extract_plugin_metadata(child / "__init__.py")
             if not meta:
                 continue
+            # Also scan sibling .py files inside the package for UI/router capabilities.
+            pkg_cats = set(meta.get("categories") or [])
+            for sub_py in child.rglob("*.py"):
+                try:
+                    sub_src = sub_py.read_text(encoding="utf-8-sig")
+                except OSError:
+                    continue
+                if "plugin-json-ui" in sub_src:
+                    pkg_cats.add("custom-ui")
+                if "APIRouter" in sub_src:
+                    pkg_cats.add("api-routes")
             plugin_id = child.name
             entry = {
+                "kind": "plugin",
                 "id": plugin_id,
                 "name": str(meta.get("name") or plugin_id),
                 "version": str(meta.get("version") or "0.0.0"),
                 "author": str(meta.get("author") or ""),
                 "description": str(meta.get("description") or ""),
-                "artifact": child.name,
+                "artifact": rel_artifact,
                 "artifact_type": "directory",
-                "categories": sorted(
-                    {str(c) for c in (meta.get("categories") or [])}
-                ),
+                "categories": sorted(pkg_cats),
                 "permissions": sorted(
                     {str(p) for p in (meta.get("permissions") or [])}
                 ),
@@ -292,13 +350,11 @@ def build_catalog() -> dict[str, Any]:
         else:
             continue
 
-        prev = existing_by_id.get(plugin_id, {})
+        prev = existing_by_key.get(("plugin", plugin_id), {})
         if "license" not in entry and prev.get("license"):
             entry["license"] = str(prev["license"])
-        if "license" not in entry and (ROOT / "LICENSE").is_file():
-            first_line = (ROOT / "LICENSE").read_text(encoding="utf-8").splitlines()[0].strip()
-            if "MIT License" in first_line:
-                entry["license"] = "MIT"
+        if "license" not in entry and default_license:
+            entry["license"] = default_license
         if isinstance(prev.get("categories"), list):
             entry["categories"] = sorted(
                 set(entry["categories"]) | {str(c) for c in prev["categories"] if c}
@@ -306,13 +362,83 @@ def build_catalog() -> dict[str, Any]:
         for field in PRESERVED_MANUAL_FIELDS:
             if field in prev and prev[field] not in (None, "", []):
                 entry[field] = prev[field]
-        plugins.append(entry)
+        items.append(entry)
+    return items
 
-    return {"plugins": plugins}
+
+def _scan_themes(
+    themes_root: Path,
+    existing_by_key: dict[tuple[str, str], dict[str, Any]],
+    default_license: str | None,
+) -> list[dict[str, Any]]:
+    items: list[dict[str, Any]] = []
+    if not themes_root.is_dir():
+        return items
+    for child in sorted(themes_root.iterdir(), key=lambda p: p.name.lower()):
+        if not child.is_file() or child.suffix.lower() != ".css":
+            continue
+        theme_id = child.stem
+        meta = _extract_theme_metadata(child)
+        rel_artifact = child.relative_to(ROOT).as_posix()
+        prev = existing_by_key.get(("theme", theme_id), {})
+        entry: dict[str, Any] = {
+            "kind": "theme",
+            "id": theme_id,
+            "name": str(prev.get("name") or meta["name"]),
+            "version": str(prev.get("version") or meta["version"]),
+            "author": str(prev.get("author") or meta["author"]),
+            "description": str(prev.get("description") or meta["description"]),
+            "artifact": rel_artifact,
+            "artifact_type": "css",
+            "sha256": _sha256_file(child),
+            "categories": sorted(
+                set(meta["categories"])
+                | (
+                    {str(c) for c in prev["categories"] if c}
+                    if isinstance(prev.get("categories"), list)
+                    else set()
+                )
+            ),
+            "permissions": [],
+        }
+        if prev.get("license"):
+            entry["license"] = str(prev["license"])
+        elif default_license:
+            entry["license"] = default_license
+        for field in PRESERVED_MANUAL_FIELDS:
+            if field in prev and prev[field] not in (None, "", []):
+                entry[field] = prev[field]
+        items.append(entry)
+    return items
+
+
+def build_catalog() -> dict[str, Any]:
+    existing_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    if CATALOG_PATH.is_file():
+        try:
+            existing = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+            raw_list = existing.get("items") or existing.get("plugins") or []
+            for item in raw_list:
+                if isinstance(item, dict) and item.get("id"):
+                    kind = str(item.get("kind") or "plugin")
+                    existing_by_key[(kind, str(item["id"]))] = item
+        except (OSError, ValueError):
+            pass
+
+    default_license = _default_repo_license()
+    plugins_dir = ROOT / "plugins" if (ROOT / "plugins").is_dir() else ROOT
+    themes_dir = ROOT / "themes"
+
+    items = _scan_plugins(plugins_dir, existing_by_key, default_license) + _scan_themes(
+        themes_dir, existing_by_key, default_license
+    )
+    return {"items": items}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sync catalog.json from plugin files.")
+    parser = argparse.ArgumentParser(
+        description="Sync catalog.json from plugin and theme files."
+    )
     parser.add_argument(
         "--check",
         action="store_true",

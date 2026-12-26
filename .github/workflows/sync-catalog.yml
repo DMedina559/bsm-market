@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - "**.py"
+      - "**.css"
       - "scripts/sync_catalog.py"
   pull_request:
     paths:
       - "**.py"
+      - "**.css"
       - "catalog.json"
       - "scripts/sync_catalog.py"
   workflow_dispatch:
