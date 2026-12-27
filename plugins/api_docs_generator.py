@@ -6,15 +6,15 @@ from types import UnionType
 from typing import Annotated, Any, Dict, List, Literal, Union, get_args, get_origin
 
 from bedrock_server_manager import PluginBase, app_event, scheduled_task
-from bedrock_server_manager.events import server as status_events  # noqa: F401
+from bedrock_server_manager.events.builtin import server as status_events  # noqa: F401
 from bedrock_server_manager.events.registry import builtin_events
-from bedrock_server_manager.plugins.api_types import API_METHODS
+from bedrock_server_manager.plugins.bridge.api_types import API_METHODS
 
 
 class APIDocsGenerator(PluginBase):
     """A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events."""
 
-    version = "1.4.1"
+    version = "1.4.2"
     permissions = []
     author = "dmedina559"
     description = "A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events."

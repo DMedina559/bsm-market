@@ -24,7 +24,7 @@ from bedrock_server_manager.models import (
     ServerName,
     SuccessResponse,
 )
-from bedrock_server_manager.utils.io import save_json
+from bedrock_server_manager.foundation.io import save_json
 
 EditableFile = Literal[
     "permissions.json",
@@ -153,7 +153,7 @@ class ConfigEditorPlugin(PluginBase):
     """Edit server configuration options, variables, and secrets under config/default."""
 
     name = "Config Editor"
-    version = "1.1.0"
+    version = "1.1.1"
     author = "dmedina559"
     description = (
         "Edit server configuration options, variables, and secrets "
