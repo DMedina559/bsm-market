@@ -1,4 +1,9 @@
-/* Deepslate — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: Deepslate
+ * Description: Cool slate and cyan palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="deepslate"][data-mode="dark"][data-density] {
   --bsm-page: #0d1014;
   --bsm-surface: #151a20;

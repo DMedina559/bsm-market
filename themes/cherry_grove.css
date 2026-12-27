@@ -1,4 +1,9 @@
-/* Cherry Grove — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: Cherry Grove
+ * Description: Soft pink blossom palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="cherry_grove"][data-mode="dark"][data-density] {
   --bsm-page: #150d11;
   --bsm-surface: #21141c;

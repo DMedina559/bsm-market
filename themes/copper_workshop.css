@@ -1,4 +1,9 @@
-/* Copper Workshop — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: Copper Workshop
+ * Description: Oxidized teal and copper palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="copper_workshop"][data-mode="dark"][data-density] {
   --bsm-page: #0d1415;
   --bsm-surface: #142021;

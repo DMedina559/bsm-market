@@ -166,7 +166,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/amethyst.css",
       "artifact_type": "css",
-      "sha256": "c7b40f37980d2e139e481a08af17aa711f763528105206810ae26e7438f7c569",
+      "sha256": "c023b8d48871fa0672b047ccb28d9ca79068af9f149232783919d64e44f97c86",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -198,7 +198,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/ancient_city.css",
       "artifact_type": "css",
-      "sha256": "a6e4ebd28da3742e7200154177ec202a35db9300d799ed275fef67150996403b",
+      "sha256": "7ee05224f8a57fcc9643febc15e5edef9c1f784694c97ea12e1555626af05134",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -230,7 +230,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/cherry_grove.css",
       "artifact_type": "css",
-      "sha256": "6676f7af1403e9ba5ce5f799d08fba824a95f7544c0611021051f06ef4042533",
+      "sha256": "22af0b6c938d9e00d7cb8363700e0e9b4cd126d55f07b432b261351a17e75e64",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -262,7 +262,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/copper_workshop.css",
       "artifact_type": "css",
-      "sha256": "75b27a5c26a7fb51d5e0fdfad2aa2c267fb676b7eac91f5d258a8b4a7fb692d9",
+      "sha256": "0c65544cdeebfb63e9a17d91cdd5ff9cf5b6db180f90b7c248cb366a97c687cd",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -294,7 +294,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/deepslate.css",
       "artifact_type": "css",
-      "sha256": "d9e878b7af5b3087e82d6b1510bea33fb93d9c864f36d5e5bf5771d40161dce1",
+      "sha256": "f840c506716e10005a2a22a73b3644a319800d32196f8777373c5bd12e3839b0",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -326,7 +326,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/desert_temple.css",
       "artifact_type": "css",
-      "sha256": "3962ef8480c38ea78023f0d65dc0125230e060e2f161412296c28ac5a9038793",
+      "sha256": "432f57e128b95c7bf0f31949259d6a4eb70cce09dd262d7a8b5cb7256c18aedd",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -358,7 +358,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/nether.css",
       "artifact_type": "css",
-      "sha256": "e46053aa2359111eda00fb26dd40e4c5b5e05fa8a654a6b935c3fda70c713c25",
+      "sha256": "832147cc6c4c71cac9b9749c2bd7175dd185797882c36f33d34ffb9375c1de84",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -390,7 +390,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/ocean_monument.css",
       "artifact_type": "css",
-      "sha256": "033a1f2f287a6e9a927fde8c30cb28c396656074aaef19780f923561787bb3ef",
+      "sha256": "4dfa5717a3e4ef3504479de5c01756c08805e2d7a300f138152d8fafa411afa7",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -422,7 +422,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/overworld_classic.css",
       "artifact_type": "css",
-      "sha256": "5f1e635bbdeeffa5f791469ce640dd8c6e47346edc9ae4c17e78cbabefecc1b9",
+      "sha256": "7fe37d48e197ccf06043fafe3ce8be2a37adef8fc50e92f1389689aa0e63375d",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -454,7 +454,7 @@
       "description": "install as themes/pride.css. * Semantic tokens support both display modes and both density settings. * Rainbow motion stops when reduced motion is requested. Panorama remains * controlled by Appearance; its background takes priority when enabled.",
       "artifact": "themes/pride.css",
       "artifact_type": "css",
-      "sha256": "ccc549eae52fa3206ee55b96078e07b5a4a1dae7bffad72512ca1a1a3a788cfd",
+      "sha256": "495708256c35681a8e14e7f1e1d5a5075622ef68e068f802bb7d0a0a076bae40",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -485,7 +485,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/redstone.css",
       "artifact_type": "css",
-      "sha256": "96fbc17838c0f8ba777317faf2c7abdb8fcf61e0c28439f6b32d4a6d64841c10",
+      "sha256": "116f282b3f3b84c6fdb5b1840aa16399965834ff2e4a996c3ec3af3cf32a754d",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -517,7 +517,7 @@
       "description": "install as themes/retro_linux_console.css. * Dark mode preserves the green terminal look; light mode uses a paper terminal. * Shared density and panorama controls remain managed by Appearance.",
       "artifact": "themes/retro_linux_console.css",
       "artifact_type": "css",
-      "sha256": "0cf82f6376d78454bf90284caeab4b52ca737fe1019a303eca57ac5eb04bd398",
+      "sha256": "6e7a7b471024e9ba3bc65be5d3bbc2996155a0adf00f29982a3217a08300f0d5",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -549,7 +549,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/snowy_taiga.css",
       "artifact_type": "css",
-      "sha256": "78f15ef4961ce562bae4b77b0568eb61d55a454ecc9dd35b3b75fe8efccf2200",
+      "sha256": "5e9cbec4d98b7e019a35f69b05a8a8e10d5a008ef82fef95f91837bd48f11507",
       "categories": [
         "dark-mode",
         "light-mode",
@@ -581,7 +581,7 @@
       "description": "BSM custom theme. Supports light/dark mode and both densities.",
       "artifact": "themes/the_end.css",
       "artifact_type": "css",
-      "sha256": "485cc4b08ff0a0a76e9d2e3976569540fddae58899f177184639c40492d46f3b",
+      "sha256": "43ed25d5d99ef1ba223b66f87ebfbeaa1fb7f76e2c68c91848af73dc43bc7705",
       "categories": [
         "dark-mode",
         "light-mode",

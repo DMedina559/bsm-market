@@ -1,4 +1,9 @@
-/* Snowy Taiga — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: Snowy Taiga
+ * Description: Frosty evergreen palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="snowy_taiga"][data-mode="dark"][data-density] {
   --bsm-page: #0b1011;
   --bsm-surface: #151f21;

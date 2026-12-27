@@ -1,4 +1,9 @@
-/* Desert Temple — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: Desert Temple
+ * Description: Warm sandstone palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="desert_temple"][data-mode="dark"][data-density] {
   --bsm-page: #16120b;
   --bsm-surface: #241d11;

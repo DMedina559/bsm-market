@@ -1,4 +1,9 @@
-/* The End — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: The End
+ * Description: Obsidian and end-purple palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="the_end"][data-mode="dark"][data-density] {
   --bsm-page: #110d14;
   --bsm-surface: #1b1521;

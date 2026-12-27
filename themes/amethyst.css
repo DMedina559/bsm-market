@@ -1,4 +1,9 @@
-/* Amethyst — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: Amethyst
+ * Description: Purple amethyst palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="amethyst"][data-mode="dark"][data-density] {
   --bsm-page: #0f0b16;
   --bsm-surface: #181223;

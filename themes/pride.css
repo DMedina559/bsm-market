@@ -1,7 +1,8 @@
-/* Animated Pride — install as themes/pride.css.
- * Semantic tokens support both display modes and both density settings.
- * Rainbow motion stops when reduced motion is requested. Panorama remains
- * controlled by Appearance; its background takes priority when enabled.
+/*
+ * Theme: Animated Pride
+ * Description: Rainbow accent theme with animated borders (respects reduced motion) supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
  */
 :root[data-theme="pride"][data-mode][data-density] {
   --bsm-accent: #2468d8;

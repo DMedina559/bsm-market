@@ -1,4 +1,9 @@
-/* Ancient City — BSM custom theme. Supports light/dark mode and both densities. */
+/*
+ * Theme: Ancient City
+ * Description: Deep sculk teal palette supporting light/dark modes and both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
+ */
 :root[data-theme="ancient_city"][data-mode="dark"][data-density] {
   --bsm-page: #091213;
   --bsm-surface: #112225;

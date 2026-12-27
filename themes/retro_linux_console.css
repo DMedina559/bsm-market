@@ -1,6 +1,8 @@
-/* Retro Linux Console — install as themes/retro_linux_console.css.
- * Dark mode preserves the green terminal look; light mode uses a paper terminal.
- * Shared density and panorama controls remain managed by Appearance.
+/*
+ * Theme: Retro Linux Console
+ * Description: Green CRT dark mode and paper terminal light mode supporting both densities.
+ * Author: dmedina559
+ * Version: 1.0.0
  */
 :root[data-theme="retro_linux_console"][data-mode][data-density] {
   --bsm-font: "Courier New", Courier, monospace;
