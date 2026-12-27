@@ -290,21 +290,46 @@ def _extract_plugin_metadata(py_path: Path) -> dict[str, Any]:
     return {}
 
 
+_THEME_META_LINE_RE = re.compile(
+    r"^[ \t*]*(Theme|Description|Author|Version)[ \t]*:[ \t]*(.+?)[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
 def _extract_theme_metadata(css_path: Path) -> dict[str, Any]:
     text = css_path.read_text(encoding="utf-8-sig")
     stem = css_path.stem
     default_name = " ".join(part.capitalize() for part in re.split(r"[_-]+", stem) if part)
     description = ""
-    match = _CSS_COMMENT_RE.search(text[:500])
+    version = "1.0.0"
+    author = "dmedina559"
+
+    match = _CSS_COMMENT_RE.search(text[:1000])
     if match:
-        comment = " ".join(match.group(1).split())
-        if "—" in comment:
-            left, _, right = comment.partition("—")
-            if left.strip():
-                default_name = left.strip()
-            description = right.strip()
+        raw_comment = match.group(1)
+        structured = {
+            key.lower(): val.strip()
+            for key, val in _THEME_META_LINE_RE.findall(raw_comment)
+            if val.strip()
+        }
+        if structured:
+            if "theme" in structured:
+                default_name = structured["theme"]
+            if "description" in structured:
+                description = structured["description"]
+            if "author" in structured:
+                author = structured["author"]
+            if "version" in structured:
+                version = structured["version"]
         else:
-            description = comment
+            comment = " ".join(raw_comment.split())
+            if "—" in comment:
+                left, _, right = comment.partition("—")
+                if left.strip():
+                    default_name = left.strip()
+                description = right.strip()
+            else:
+                description = comment
 
     categories: set[str] = {"theme"}
     if 'data-mode="light"' in text or "data-mode='light'" in text:
@@ -314,8 +339,8 @@ def _extract_theme_metadata(css_path: Path) -> dict[str, Any]:
 
     return {
         "name": default_name,
-        "version": "1.0.0",
-        "author": "dmedina559",
+        "version": version,
+        "author": author,
         "description": description or f"{default_name} custom theme for BSM.",
         "categories": sorted(categories),
         "preview_colors": _extract_theme_palette(text),

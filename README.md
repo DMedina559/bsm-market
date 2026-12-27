@@ -88,7 +88,16 @@ bsm-market/
 ## Contributing
 
 1. Add a standalone `.py` plugin or package directory under `plugins/`, or a `.css` theme under `themes/`.
-2. Regenerate `catalog.json` (computes SHA-256 digests, extracts plugin AST metadata, and parses theme `preview_colors`):
+   Themes exported from BSM Theme Studio include a header comment automatically parsed by `sync_catalog.py`:
+   ```css
+   /*
+    * Theme: My Theme
+    * Description: Short summary of the theme
+    * Author: your-handle
+    * Version: 1.0.0
+    */
+   ```
+2. Regenerate `catalog.json` (computes SHA-256 digests, extracts plugin AST metadata, and parses theme metadata & `preview_colors`):
    ```bash
    python3 scripts/sync_catalog.py
    ```
