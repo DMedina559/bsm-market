@@ -4,30 +4,31 @@
       "kind": "plugin",
       "id": "api_docs_generator",
       "name": "API Docs Generator",
-      "version": "1.4.2",
+      "version": "1.5.0",
       "author": "dmedina559",
       "description": "A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events.",
       "artifact": "plugins/api_docs_generator.py",
       "artifact_type": "py",
-      "sha256": "2d72980da554910df369f786f48d4a6c250aacc3d13ae574321ce0e846ba32f4",
+      "sha256": "0c9c1344069aaa7c5cd39fc1f0c1cc8603d90505aa45d0117a15496aaf6aee51",
       "categories": [
         "developer",
         "events",
         "scheduled-tasks"
       ],
       "permissions": [],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {
       "kind": "plugin",
       "id": "config_editor",
       "name": "Config Editor",
-      "version": "1.1.1",
+      "version": "2.0.0",
       "author": "dmedina559",
       "description": "Edit server configuration options, variables, and secrets under config/default.",
       "artifact": "plugins/config_editor.py",
       "artifact_type": "py",
-      "sha256": "3fffde3ae3b0561d3515dddcc98c00fdd414aeb3e58f4d7de86063c95aa4b5be",
+      "sha256": "ed34049aa02a4129f796e55a5c30bc5de710249b063d8889fdcec3ecedcaf512",
       "categories": [
         "api-routes",
         "custom-ui",
@@ -37,18 +38,19 @@
         "path:servers",
         "servers:read"
       ],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {
       "kind": "plugin",
       "id": "dynamic_page_test",
       "name": "Dynamic Page Test",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "author": "dmedina559",
       "description": "Reference plugin exercising Native JSON UI Schema 2.0.0 components and actions.",
       "artifact": "plugins/dynamic_page_test.py",
       "artifact_type": "py",
-      "sha256": "4cc0a3944b8e44f91d765dad24921b76e20edc5ea4af49a812111663c3b4965b",
+      "sha256": "43caf476896bba2ad768083410226b11478e48222c5de1554c777a48ae320df3",
       "categories": [
         "api-routes",
         "custom-ui",
@@ -57,36 +59,38 @@
         "examples"
       ],
       "permissions": [],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {
       "kind": "plugin",
       "id": "friends_list",
       "name": "Friends List",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "author": "dmedina559",
       "description": "Manage friends, send and respond to friend requests, block users, and share status notes through a Native JSON UI.",
       "artifact": "plugins/friends_list.py",
       "artifact_type": "py",
-      "sha256": "53dadc9fab9ed2a849094811f8bb30a399ce5ef903b26b2b8e0343ea679dbe94",
+      "sha256": "81934c159a3c7197f806fb5ed5b513080f8d9aa1ddc3fee8519ad946a127163a",
       "categories": [
         "api-routes",
         "custom-ui",
         "events"
       ],
       "permissions": [],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {
       "kind": "plugin",
       "id": "gamertag_lookup",
       "name": "Gamertag Lookup",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": "dmedina559",
       "description": "Look up Xbox gamertags and bulk import verified XUIDs.",
       "artifact": "plugins/gamertag_lookup.py",
       "artifact_type": "py",
-      "sha256": "b2e20a5254a78a4bddfbfb5e3465926b47703b1aa70618e51b91b6cf7fb15df8",
+      "sha256": "135a903d999dcb130ca3fed0a8606d287b15085af64eae9417242b0432d7aca5",
       "categories": [
         "api-routes",
         "credentials",
@@ -96,18 +100,19 @@
       "permissions": [
         "players:manage"
       ],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {
       "kind": "plugin",
       "id": "nethernet_hibernation",
       "name": "NetherNet Hibernation",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "author": "dmedina559",
       "description": "Zero-player BDS hibernation with instant NetherNet discovery response and seamless on-demand wake on Minecraft join.",
       "artifact": "plugins/nethernet_hibernation.py",
       "artifact_type": "py",
-      "sha256": "79077f15dda6d6d4bd8610e9eab234af3455c2d40dc2e00f4646b9fe1aec1f3b",
+      "sha256": "d4a2b721b29168290594a83ce9d3af7bc217d56e4ac30c9258b0451a48412371",
       "categories": [
         "background-tasks",
         "data-provider",
@@ -121,40 +126,43 @@
         "servers:lifecycle",
         "servers:read"
       ],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {
       "kind": "plugin",
       "id": "ping_plugin",
       "name": "Ping Example",
-      "version": "2.1.1",
+      "version": "2.2.0",
       "author": "dmedina559",
       "description": "Publish a typed ping after server startup.",
       "artifact": "plugins/ping_plugin.py",
       "artifact_type": "py",
-      "sha256": "dfea32f6722fac5ab30a7b32e3df1ed7f7c9e1be48d6bb513e9621256053b12c",
+      "sha256": "dc8372e82dde737f9855a9ceea8957fd5a60193a13e8f1ec3fc48c1aeedcd20f",
       "categories": [
         "events",
         "examples"
       ],
       "permissions": [],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {
       "kind": "plugin",
       "id": "pong_plugin",
       "name": "Pong Example",
-      "version": "2.1.1",
+      "version": "2.2.0",
       "author": "dmedina559",
       "description": "Log server pings from the ping example.",
       "artifact": "plugins/pong_plugin.py",
       "artifact_type": "py",
-      "sha256": "4e28972362a2bd7dc9b87d3c2e92c05d29607e954dbf315bed8edb2b4a1c15b2",
+      "sha256": "2169e2231697e43d23ca13eb1df7b41fa663886ef8042eaf71a75744de9ddefc",
       "categories": [
         "events",
         "examples"
       ],
       "permissions": [],
+      "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
     },
     {

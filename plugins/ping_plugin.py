@@ -14,7 +14,8 @@ class PingPayload(BaseModel):
 class PingPlugin(PluginBase):
     """Publish a typed ping after server startup."""
 
-    version = "2.1.1"
+    version = "2.2.0"
+    plugin_api_version = ">=1.0,<2.0"
     permissions = []
     author = "dmedina559"
     name = "Ping Example"

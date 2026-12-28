@@ -6,7 +6,8 @@ from bedrock_server_manager import PluginBase, app_event
 class PongPlugin(PluginBase):
     """Log server pings from the ping example."""
 
-    version = "2.1.1"
+    version = "2.2.0"
+    plugin_api_version = ">=1.0,<2.0"
     permissions = []
     author = "dmedina559"
     name = "Pong Example"

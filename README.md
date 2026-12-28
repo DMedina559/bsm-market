@@ -33,14 +33,14 @@ In Bedrock Server Manager, open **Global → BSM Marketplace → Manage Sources 
 
 | Plugin | Version | Type | Permissions | Description |
 | --- | --- | --- | --- | --- |
-| **API Docs Generator** (`api_docs_generator`) | `1.4.1` | `.py` | — | Automatically generates Markdown documentation for registered plugin APIs and application events. |
-| **Config Editor** (`config_editor`) | `1.1.0` | `.py` | `path:servers`, `servers:read` | Edit server configuration options, variables, and secrets under `config/default`. |
-| **Dynamic Page Test** (`dynamic_page_test`) | `2.0.0` | `.py` | — | Reference plugin exercising Native JSON UI Schema 2.0.0 components and actions. |
-| **Friends List** (`friends_list`) | `1.1.0` | `.py` | — | Manage friends, send and respond to friend requests, block users, and share status notes through a Native JSON UI. |
-| **Gamertag Lookup** (`gamertag_lookup`) | `0.2.0` | `.py` | `players:manage` | Look up Xbox gamertags and bulk import verified XUIDs. |
-| **NetherNet Hibernation** (`nethernet_hibernation`) | `1.1.2` | `.py` | `diagnostics:read`, `properties:read`, `servers:lifecycle`, `servers:read` | Zero-player BDS hibernation with instant NetherNet discovery response and seamless on-demand wake on Minecraft join. |
-| **Ping Example** (`ping_plugin`) | `2.1.1` | `.py` | — | Example plugin that publishes a typed ping event after server startup. |
-| **Pong Example** (`pong_plugin`) | `2.1.1` | `.py` | — | Example plugin that logs ping events emitted by `ping_plugin`. |
+| **API Docs Generator** (`api_docs_generator`) | `1.5.0` | `.py` | — | Automatically generates Markdown documentation for registered plugin APIs and application events. |
+| **Config Editor** (`config_editor`) | `2.0.0` | `.py` | `path:servers`, `servers:read` | Edit server configuration options, variables, and secrets under `config/default`. |
+| **Dynamic Page Test** (`dynamic_page_test`) | `3.0.0` | `.py` | — | Reference plugin exercising Native JSON UI Schema 2.0.0 components and actions. |
+| **Friends List** (`friends_list`) | `2.0.0` | `.py` | — | Manage friends, send and respond to friend requests, block users, and share status notes through a Native JSON UI. |
+| **Gamertag Lookup** (`gamertag_lookup`) | `0.3.0` | `.py` | `players:manage` | Look up Xbox gamertags and bulk import verified XUIDs. |
+| **NetherNet Hibernation** (`nethernet_hibernation`) | `1.2.0` | `.py` | `diagnostics:read`, `properties:read`, `servers:lifecycle`, `servers:read` | Zero-player BDS hibernation with instant NetherNet discovery response and seamless on-demand wake on Minecraft join. |
+| **Ping Example** (`ping_plugin`) | `2.2.0` | `.py` | — | Example plugin that publishes a typed ping event after server startup. |
+| **Pong Example** (`pong_plugin`) | `2.2.0` | `.py` | — | Example plugin that logs ping events emitted by `ping_plugin`. |
 
 ### Gamertag Lookup Custom Provider Keys
 
