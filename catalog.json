@@ -21,6 +21,28 @@
     },
     {
       "kind": "plugin",
+      "id": "backup_on_start",
+      "name": "Auto Backup On Start",
+      "version": "1.5.1",
+      "author": "dmedina559",
+      "description": "Backs up selected server contents before starting a server. This plugin hooks into the `before_server_start` event.",
+      "artifact": "plugins/backup_on_start.py",
+      "artifact_type": "py",
+      "sha256": "f66f949bfe1c41a26fe843d929144e6f1d225af812ef853773fef7813ddb2ac2",
+      "categories": [
+        "events",
+        "settings"
+      ],
+      "permissions": [
+        "backups:create",
+        "backups:read",
+        "servers:read"
+      ],
+      "plugin_api_version": ">=1.0,<2.0",
+      "license": "MIT"
+    },
+    {
+      "kind": "plugin",
       "id": "config_editor",
       "name": "Config Editor",
       "version": "2.0.0",
@@ -99,32 +121,6 @@
       ],
       "permissions": [
         "players:manage"
-      ],
-      "plugin_api_version": ">=1.0,<2.0",
-      "license": "MIT"
-    },
-    {
-      "kind": "plugin",
-      "id": "nethernet_hibernation",
-      "name": "NetherNet Hibernation",
-      "version": "1.2.0",
-      "author": "dmedina559",
-      "description": "Zero-player BDS hibernation with instant NetherNet discovery response and seamless on-demand wake on Minecraft join.",
-      "artifact": "plugins/nethernet_hibernation.py",
-      "artifact_type": "py",
-      "sha256": "d4a2b721b29168290594a83ce9d3af7bc217d56e4ac30c9258b0451a48412371",
-      "categories": [
-        "background-tasks",
-        "data-provider",
-        "diagnostics",
-        "events",
-        "settings"
-      ],
-      "permissions": [
-        "diagnostics:read",
-        "properties:read",
-        "servers:lifecycle",
-        "servers:read"
       ],
       "plugin_api_version": ">=1.0,<2.0",
       "license": "MIT"
