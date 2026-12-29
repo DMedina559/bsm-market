@@ -162,7 +162,8 @@ REQUIRED_METADATA = {
 
 class NetherNetHibernation(PluginBase):
     name = "NetherNet Hibernation"
-    version = "1.1.2"
+    version = "1.2.0"
+    plugin_api_version = ">=1.0,<2.0"
     author = "dmedina559"
     description = (
         "Zero-player BDS hibernation with instant NetherNet discovery response "

@@ -13,7 +13,7 @@ from typing import Annotated, Literal
 from urllib.parse import quote, urlsplit
 
 import aiohttp
-from fastapi import APIRouter, HTTPException, Response, Security
+from fastapi import HTTPException, Response, Security
 from fastapi.responses import JSONResponse
 from pydantic import (
     AfterValidator, BaseModel, ConfigDict, Field, SecretStr, ValidationError,
@@ -27,7 +27,7 @@ from bedrock_server_manager.models import (
     PlayerPayload,
 )
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 CREDENTIALS_PAGE = "Administration → Credentials"
 MAX_TAGS = 50
 MAX_INPUT = 4096
@@ -35,7 +35,6 @@ CONCURRENCY = 2
 BATCH_TTL = 300
 MAX_BATCHES = 64
 LOOKUP_BUDGET = 25
-API_PATH = "/api/gamertag_lookup"
 Status = Literal["found", "not_found", "unverified", "error", "rate_limited"]
 
 
@@ -359,6 +358,7 @@ class GamertagLookupPlugin(PluginBase):
     """Look up Xbox gamertags and bulk import verified XUIDs."""
 
     version = VERSION
+    plugin_api_version = ">=1.0,<2.0"
     settings_model = GamertagLookupSettings
     credentials_model = GamertagLookupCredentials
     name = "Gamertag Lookup"
@@ -376,10 +376,10 @@ class GamertagLookupPlugin(PluginBase):
         self._lock = asyncio.Lock()
         self._cooldowns: dict[str, Cooldown] = {}
         self._http_scopes = [f"plugin:{plugin_name}:manage", "players:manage"]
-        # BSM includes plugin routers verbatim, without an /api prefix.
-        self.router = APIRouter(prefix=API_PATH, tags=["Gamertag Lookup"])
+        # BSM mounts plugin routers under /api/v1/ext/{plugin_id} (self.api_prefix).
+        self.router = self.create_router(tags=["Gamertag Lookup"])
         self._register_routes()
-        self.logger.debug("Prepared Gamertag Lookup router at %s", API_PATH)
+        self.logger.debug("Prepared Gamertag Lookup router at %s", self.api_prefix)
 
     def _prune(self) -> None:
         now = time.monotonic()
@@ -779,7 +779,7 @@ class GamertagLookupPlugin(PluginBase):
                     }},
                     {"type": "Button", "props": {
                         "label": "Look Up", "icon": "Search",
-                        "onClickAction": {"type": "api_call", "endpoint": API_PATH + "/lookup",
+                        "onClickAction": {"type": "api_call", "endpoint": f"{self.api_prefix}/lookup",
                                           "includeFormState": True, "refresh": True},
                     }},
                 ],
@@ -817,7 +817,7 @@ class GamertagLookupPlugin(PluginBase):
             clear_button = {"type": "Button", "props": {
                 "label": "Clear Results", "icon": "X", "variant": "secondary",
                 "onClickAction": {
-                    "type": "api_call", "endpoint": API_PATH + "/clear",
+                    "type": "api_call", "endpoint": f"{self.api_prefix}/clear",
                     "refresh": True,
                 },
             }}
@@ -839,7 +839,7 @@ class GamertagLookupPlugin(PluginBase):
                     {"type": "Button", "props": {
                         "label": f"Add {len(players)} Player(s) to Database", "icon": "Save", "variant": "success",
                         "onClickAction": {
-                            "type": "api_call", "endpoint": API_PATH + "/import",
+                            "type": "api_call", "endpoint": f"{self.api_prefix}/import",
                             "payload": {"batch_id": batch.batch_id}, "refresh": True,
                             "confirm": "Add or update the verified players in BSM's central player database?",
                         },

@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Literal
 
-from fastapi import APIRouter, HTTPException, Query, Security
+from fastapi import HTTPException, Query, Security
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -229,7 +229,8 @@ class FriendsListPlugin(PluginBase):
     """Manage friends, send and respond to friend requests, block users, and share status notes through a Native JSON UI."""
 
     name = "Friends List"
-    version = "1.1.0"
+    version = "2.0.0"
+    plugin_api_version = ">=1.0,<2.0"
     author = "dmedina559"
     description = (
         "Manage friends, send and respond to friend requests, block users, "
@@ -250,8 +251,7 @@ class FriendsListPlugin(PluginBase):
         """Initialize storage lock and register Friends List routes."""
         self._store_lock = asyncio.Lock()
         self._http_scopes = [f"plugin:{self._plugin_id}:use"]
-        self.router = APIRouter(
-            prefix="/api/friends-list",
+        self.router = self.create_router(
             tags=["Friends List Plugin"],
         )
         self._define_routes()
@@ -459,7 +459,7 @@ class FriendsListPlugin(PluginBase):
                                     "variant": "secondary",
                                     "onClickAction": {
                                         "type": "api_call",
-                                        "endpoint": "/api/friends-list/friends/remove",
+                                        "endpoint": f"{self.api_prefix}/friends/remove",
                                         "payload": {"username": friend.username},
                                         "refresh": True,
                                         "confirm": {
@@ -479,7 +479,7 @@ class FriendsListPlugin(PluginBase):
                                     "variant": "danger",
                                     "onClickAction": {
                                         "type": "api_call",
-                                        "endpoint": "/api/friends-list/blocks/add",
+                                        "endpoint": f"{self.api_prefix}/blocks/add",
                                         "payload": {"username": friend.username},
                                         "refresh": True,
                                         "confirm": {
@@ -527,7 +527,7 @@ class FriendsListPlugin(PluginBase):
                         "variant": "primary",
                         "onClickAction": {
                             "type": "api_call",
-                            "endpoint": "/api/friends-list/requests/send",
+                            "endpoint": f"{self.api_prefix}/requests/send",
                             "includeFormState": True,
                             "refresh": True,
                         },
@@ -592,7 +592,7 @@ class FriendsListPlugin(PluginBase):
                                     "variant": "primary",
                                     "onClickAction": {
                                         "type": "api_call",
-                                        "endpoint": "/api/friends-list/requests/accept",
+                                        "endpoint": f"{self.api_prefix}/requests/accept",
                                         "payload": {"request_id": req.id},
                                         "refresh": True,
                                     },
@@ -606,7 +606,7 @@ class FriendsListPlugin(PluginBase):
                                     "variant": "secondary",
                                     "onClickAction": {
                                         "type": "api_call",
-                                        "endpoint": "/api/friends-list/requests/decline",
+                                        "endpoint": f"{self.api_prefix}/requests/decline",
                                         "payload": {"request_id": req.id},
                                         "refresh": True,
                                     },
@@ -663,7 +663,7 @@ class FriendsListPlugin(PluginBase):
                             "variant": "secondary",
                             "onClickAction": {
                                 "type": "api_call",
-                                "endpoint": "/api/friends-list/requests/cancel",
+                                "endpoint": f"{self.api_prefix}/requests/cancel",
                                 "payload": {"request_id": req.id},
                                 "refresh": True,
                             },
@@ -716,7 +716,7 @@ class FriendsListPlugin(PluginBase):
                                     "variant": "secondary",
                                     "onClickAction": {
                                         "type": "api_call",
-                                        "endpoint": "/api/friends-list/blocks/remove",
+                                        "endpoint": f"{self.api_prefix}/blocks/remove",
                                         "payload": {"username": entry.username},
                                         "refresh": True,
                                     },
@@ -746,7 +746,7 @@ class FriendsListPlugin(PluginBase):
                         "variant": "danger",
                         "onClickAction": {
                             "type": "api_call",
-                            "endpoint": "/api/friends-list/blocks/add",
+                            "endpoint": f"{self.api_prefix}/blocks/add",
                             "includeFormState": True,
                             "refresh": True,
                         },
@@ -789,7 +789,7 @@ class FriendsListPlugin(PluginBase):
                         "variant": "primary",
                         "onClickAction": {
                             "type": "api_call",
-                            "endpoint": "/api/friends-list/profile",
+                            "endpoint": f"{self.api_prefix}/profile",
                             "includeFormState": True,
                             "refresh": True,
                         },

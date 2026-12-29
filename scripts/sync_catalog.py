@@ -202,7 +202,7 @@ def _extract_plugin_metadata(py_path: Path) -> dict[str, Any]:
         detected_categories: set[str] = set()
         if "plugin-json-ui" in source:
             detected_categories.add("custom-ui")
-        if "APIRouter" in source:
+        if "APIRouter" in source or "create_router(" in source:
             detected_categories.add("api-routes")
 
         for stmt in node.body:
@@ -213,6 +213,7 @@ def _extract_plugin_metadata(py_path: Path) -> dict[str, Any]:
                     if target.id in {
                         "name",
                         "version",
+                        "plugin_api_version",
                         "author",
                         "description",
                         "permissions",
@@ -238,6 +239,7 @@ def _extract_plugin_metadata(py_path: Path) -> dict[str, Any]:
                 if stmt.target.id in {
                     "name",
                     "version",
+                    "plugin_api_version",
                     "author",
                     "description",
                     "permissions",
@@ -381,6 +383,8 @@ def _scan_plugins(
                     {str(p) for p in (meta.get("permissions") or [])}
                 ),
             }
+            if meta.get("plugin_api_version"):
+                entry["plugin_api_version"] = str(meta["plugin_api_version"])
             if meta.get("license"):
                 entry["license"] = str(meta["license"])
         elif child.is_dir() and (child / "__init__.py").is_file():
@@ -396,7 +400,7 @@ def _scan_plugins(
                     continue
                 if "plugin-json-ui" in sub_src:
                     pkg_cats.add("custom-ui")
-                if "APIRouter" in sub_src:
+                if "APIRouter" in sub_src or "create_router(" in sub_src:
                     pkg_cats.add("api-routes")
             plugin_id = child.name
             entry = {
@@ -413,6 +417,8 @@ def _scan_plugins(
                     {str(p) for p in (meta.get("permissions") or [])}
                 ),
             }
+            if meta.get("plugin_api_version"):
+                entry["plugin_api_version"] = str(meta["plugin_api_version"])
             if meta.get("license"):
                 entry["license"] = str(meta["license"])
         else:

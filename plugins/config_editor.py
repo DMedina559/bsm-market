@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 from typing import Literal, cast
 
-from fastapi import APIRouter, HTTPException, Query, Security
+from fastapi import HTTPException, Query, Security
 from fastapi.responses import JSONResponse
 from pydantic import Field
 
@@ -153,7 +153,8 @@ class ConfigEditorPlugin(PluginBase):
     """Edit server configuration options, variables, and secrets under config/default."""
 
     name = "Config Editor"
-    version = "1.1.1"
+    version = "2.0.0"
+    plugin_api_version = ">=1.0,<2.0"
     author = "dmedina559"
     description = (
         "Edit server configuration options, variables, and secrets "
@@ -172,8 +173,7 @@ class ConfigEditorPlugin(PluginBase):
     async def on_load(self, **kwargs):
         """Create routes and serialize saves made through this plugin."""
         self._save_lock = asyncio.Lock()
-        self.router = APIRouter(
-            prefix="/api/config-editor",
+        self.router = self.create_router(
             tags=["Config Editor Plugin"],
             dependencies=[
                 Security(
@@ -346,7 +346,7 @@ class ConfigEditorPlugin(PluginBase):
                                     "variant": "primary",
                                     "onClickAction": {
                                         "type": "api_call",
-                                        "endpoint": "/api/config-editor/save",
+                                        "endpoint": f"{self.api_prefix}/save",
                                         "includeFormState": True,
                                         "refresh": True,
                                         "payload": {

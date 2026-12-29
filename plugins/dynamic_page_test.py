@@ -2,7 +2,7 @@
 
 from json import JSONDecodeError
 
-from fastapi import APIRouter, Query, Request, Security
+from fastapi import Query, Request, Security
 from fastapi.responses import JSONResponse, PlainTextResponse
 
 from bedrock_server_manager import (
@@ -16,7 +16,8 @@ from bedrock_server_manager import (
 class DynamicPageTestPlugin(PluginBase):
     """Reference plugin exercising Native JSON UI Schema 2.0.0 components and actions."""
 
-    version = "2.0.0"
+    version = "3.0.0"
+    plugin_api_version = ">=1.0,<2.0"
     permissions = []
     description = (
         "Reference plugin exercising Native JSON UI Schema 2.0.0 components and actions."
@@ -32,8 +33,7 @@ class DynamicPageTestPlugin(PluginBase):
     @app_event("on_load")
     async def plugin_loaded(self, **kwargs):
         self._http_scopes = [f"plugin:{self._plugin_id}:manage"]
-        self.router = APIRouter(
-            prefix="/api/dynamic_page_test",
+        self.router = self.create_router(
             tags=["Dynamic Page Test Plugin"],
         )
         self._define_routes()
@@ -151,7 +151,7 @@ class DynamicPageTestPlugin(PluginBase):
                                                             "onClickAction": [
                                                                 {
                                                                     "type": "api_call",
-                                                                    "endpoint": "/api/dynamic_page_test/submit",
+                                                                    "endpoint": f"{self.api_prefix}/submit",
                                                                     "includeFormState": True,
                                                                 },
                                                                 {
@@ -379,7 +379,7 @@ class DynamicPageTestPlugin(PluginBase):
                                                         "type": "FileDownload",
                                                         "props": {
                                                             "label": "Download Sample",
-                                                            "endpoint": "/api/dynamic_page_test/sample.txt",
+                                                            "endpoint": f"{self.api_prefix}/sample.txt",
                                                             "filename": "bsm-sample.txt",
                                                             "variant": "secondary",
                                                         },

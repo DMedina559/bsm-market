@@ -14,7 +14,8 @@ from bedrock_server_manager.plugins.bridge.api_types import API_METHODS
 class APIDocsGenerator(PluginBase):
     """A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events."""
 
-    version = "1.4.2"
+    version = "1.5.0"
+    plugin_api_version = ">=1.0,<2.0"
     permissions = []
     author = "dmedina559"
     description = "A utility plugin that automatically generates Markdown documentation for all registered plugin API functions and application events."
